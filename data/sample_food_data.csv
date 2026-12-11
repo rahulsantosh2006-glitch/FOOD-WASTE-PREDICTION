@@ -1,0 +1,121 @@
+food_name,category,quantity_prepared_kg,people_expected,people_served,quantity_consumed_kg,preparation_date,data_source
+Chapati,Breads,23.7,200,167,23.4,2026-11-01,demo
+Vegetable Curry,Curries,27.3,200,171,23.0,2026-11-01,demo
+Dal Tadka,Lentils & Dal,29.3,200,163,24.7,2026-11-01,demo
+Chicken Biryani,Rice Dishes,67.0,200,171,61.0,2026-11-01,demo
+Steamed Rice,Rice & Grains,45.8,208,193,38.3,2026-11-02,demo
+Chapati,Breads,25.9,208,196,25.4,2026-11-02,demo
+Vegetable Curry,Curries,29.0,208,194,23.9,2026-11-02,demo
+Dal Tadka,Lentils & Dal,31.9,208,193,30.6,2026-11-02,demo
+Steamed Rice,Rice & Grains,48.8,229,210,35.4,2026-11-03,demo
+Chapati,Breads,28.0,229,205,25.6,2026-11-03,demo
+Vegetable Curry,Curries,32.8,229,205,31.5,2026-11-03,demo
+Dal Tadka,Lentils & Dal,34.0,229,208,30.7,2026-11-03,demo
+Chapati,Breads,24.9,211,203,24.5,2026-11-04,demo
+Vegetable Curry,Curries,29.8,211,200,29.2,2026-11-04,demo
+Dal Tadka,Lentils & Dal,31.5,211,205,31.0,2026-11-04,demo
+Chicken Biryani,Rice Dishes,72.7,211,203,66.6,2026-11-04,demo
+Steamed Rice,Rice & Grains,44.4,207,198,43.6,2026-11-05,demo
+Chapati,Breads,24.5,207,198,24.1,2026-11-05,demo
+Vegetable Curry,Curries,28.4,207,200,27.9,2026-11-05,demo
+Dal Tadka,Lentils & Dal,32.1,207,199,31.5,2026-11-05,demo
+Steamed Rice,Rice & Grains,44.8,207,199,38.6,2026-11-06,demo
+Chapati,Breads,25.5,207,199,25.0,2026-11-06,demo
+Vegetable Curry,Curries,28.9,207,198,23.5,2026-11-06,demo
+Dal Tadka,Lentils & Dal,32.0,207,205,29.2,2026-11-06,demo
+Steamed Rice,Rice & Grains,40.2,183,154,29.5,2026-11-07,demo
+Chapati,Breads,22.0,183,148,19.4,2026-11-07,demo
+Vegetable Curry,Curries,26.6,183,150,19.7,2026-11-07,demo
+Dal Tadka,Lentils & Dal,28.2,183,150,20.4,2026-11-07,demo
+Chapati,Breads,22.5,186,154,21.9,2026-11-08,demo
+Vegetable Curry,Curries,26.1,186,157,18.1,2026-11-08,demo
+Dal Tadka,Lentils & Dal,28.8,186,157,24.3,2026-11-08,demo
+Chicken Biryani,Rice Dishes,60.8,186,153,48.2,2026-11-08,demo
+Steamed Rice,Rice & Grains,44.5,202,199,40.2,2026-11-09,demo
+Chapati,Breads,24.4,202,195,24.0,2026-11-09,demo
+Vegetable Curry,Curries,29.3,202,194,25.3,2026-11-09,demo
+Dal Tadka,Lentils & Dal,31.5,202,197,25.9,2026-11-09,demo
+Steamed Rice,Rice & Grains,45.0,214,208,40.0,2026-11-10,demo
+Chapati,Breads,26.0,214,204,25.4,2026-11-10,demo
+Vegetable Curry,Curries,29.5,214,201,28.8,2026-11-10,demo
+Dal Tadka,Lentils & Dal,31.8,214,204,27.9,2026-11-10,demo
+Chapati,Breads,25.7,217,210,25.1,2026-11-11,demo
+Vegetable Curry,Curries,30.2,217,209,27.6,2026-11-11,demo
+Dal Tadka,Lentils & Dal,33.1,217,203,31.6,2026-11-11,demo
+Chicken Biryani,Rice Dishes,74.6,217,208,68.5,2026-11-11,demo
+Steamed Rice,Rice & Grains,43.4,206,184,36.2,2026-11-12,demo
+Chapati,Breads,24.7,206,178,24.4,2026-11-12,demo
+Vegetable Curry,Curries,28.2,206,185,22.5,2026-11-12,demo
+Dal Tadka,Lentils & Dal,32.0,206,178,24.5,2026-11-12,demo
+Steamed Rice,Rice & Grains,43.4,205,188,34.9,2026-11-13,demo
+Chapati,Breads,24.3,205,187,24.0,2026-11-13,demo
+Vegetable Curry,Curries,28.4,205,188,23.2,2026-11-13,demo
+Dal Tadka,Lentils & Dal,30.2,205,188,24.8,2026-11-13,demo
+Steamed Rice,Rice & Grains,37.9,181,151,28.4,2026-11-14,demo
+Chapati,Breads,21.3,181,151,21.1,2026-11-14,demo
+Vegetable Curry,Curries,26.1,181,144,19.3,2026-11-14,demo
+Dal Tadka,Lentils & Dal,26.6,181,149,22.6,2026-11-14,demo
+Chapati,Breads,22.7,187,162,20.8,2026-11-15,demo
+Vegetable Curry,Curries,25.8,187,166,22.9,2026-11-15,demo
+Dal Tadka,Lentils & Dal,27.7,187,165,26.7,2026-11-15,demo
+Chicken Biryani,Rice Dishes,60.8,187,163,57.2,2026-11-15,demo
+Steamed Rice,Rice & Grains,47.2,218,208,37.9,2026-11-16,demo
+Chapati,Breads,27.0,218,208,26.5,2026-11-16,demo
+Vegetable Curry,Curries,30.5,218,209,25.1,2026-11-16,demo
+Dal Tadka,Lentils & Dal,31.7,218,215,31.3,2026-11-16,demo
+Steamed Rice,Rice & Grains,46.5,209,198,38.6,2026-11-17,demo
+Chapati,Breads,24.6,209,205,24.1,2026-11-17,demo
+Vegetable Curry,Curries,29.9,209,200,27.0,2026-11-17,demo
+Dal Tadka,Lentils & Dal,31.0,209,204,30.6,2026-11-17,demo
+Chapati,Breads,24.8,201,193,24.2,2026-11-18,demo
+Vegetable Curry,Curries,27.6,201,191,25.4,2026-11-18,demo
+Dal Tadka,Lentils & Dal,30.4,201,193,30.0,2026-11-18,demo
+Chicken Biryani,Rice Dishes,67.9,201,189,67.1,2026-11-18,demo
+Steamed Rice,Rice & Grains,45.9,218,203,36.2,2026-11-19,demo
+Chapati,Breads,27.0,218,197,26.4,2026-11-19,demo
+Vegetable Curry,Curries,31.0,218,200,24.1,2026-11-19,demo
+Dal Tadka,Lentils & Dal,33.8,218,199,32.3,2026-11-19,demo
+Steamed Rice,Rice & Grains,45.5,205,196,42.0,2026-11-20,demo
+Chapati,Breads,25.2,205,200,24.9,2026-11-20,demo
+Vegetable Curry,Curries,28.4,205,197,25.9,2026-11-20,demo
+Dal Tadka,Lentils & Dal,30.3,205,201,29.0,2026-11-20,demo
+Steamed Rice,Rice & Grains,41.1,194,151,27.5,2026-11-21,demo
+Chapati,Breads,24.2,194,149,19.6,2026-11-21,demo
+Vegetable Curry,Curries,27.1,194,156,22.6,2026-11-21,demo
+Dal Tadka,Lentils & Dal,30.0,194,149,22.1,2026-11-21,demo
+Chapati,Breads,23.1,198,185,22.8,2026-11-22,demo
+Vegetable Curry,Curries,28.1,198,187,23.1,2026-11-22,demo
+Dal Tadka,Lentils & Dal,30.7,198,187,28.3,2026-11-22,demo
+Chicken Biryani,Rice Dishes,68.6,198,189,63.4,2026-11-22,demo
+Steamed Rice,Rice & Grains,47.7,223,214,45.0,2026-11-23,demo
+Chapati,Breads,27.2,223,216,26.6,2026-11-23,demo
+Vegetable Curry,Curries,31.4,223,215,26.8,2026-11-23,demo
+Dal Tadka,Lentils & Dal,32.7,223,219,30.8,2026-11-23,demo
+Steamed Rice,Rice & Grains,50.1,230,205,37.7,2026-11-24,demo
+Chapati,Breads,27.2,230,207,26.8,2026-11-24,demo
+Vegetable Curry,Curries,32.3,230,208,25.4,2026-11-24,demo
+Dal Tadka,Lentils & Dal,35.1,230,205,31.4,2026-11-24,demo
+Chapati,Breads,25.9,221,222,25.4,2026-11-25,demo
+Vegetable Curry,Curries,30.3,221,220,28.0,2026-11-25,demo
+Dal Tadka,Lentils & Dal,33.6,221,224,33.2,2026-11-25,demo
+Chicken Biryani,Rice Dishes,75.5,221,220,67.8,2026-11-25,demo
+Steamed Rice,Rice & Grains,47.1,212,184,38.6,2026-11-26,demo
+Chapati,Breads,25.0,212,187,23.2,2026-11-26,demo
+Vegetable Curry,Curries,29.8,212,192,20.1,2026-11-26,demo
+Dal Tadka,Lentils & Dal,32.6,212,186,26.1,2026-11-26,demo
+Steamed Rice,Rice & Grains,47.3,217,204,38.1,2026-11-27,demo
+Chapati,Breads,26.1,217,205,25.5,2026-11-27,demo
+Vegetable Curry,Curries,30.4,217,204,26.6,2026-11-27,demo
+Dal Tadka,Lentils & Dal,32.7,217,205,26.0,2026-11-27,demo
+Steamed Rice,Rice & Grains,41.1,194,145,25.2,2026-11-28,demo
+Chapati,Breads,23.0,194,143,22.6,2026-11-28,demo
+Vegetable Curry,Curries,26.5,194,144,16.9,2026-11-28,demo
+Dal Tadka,Lentils & Dal,29.9,194,144,22.8,2026-11-28,demo
+Chapati,Breads,24.5,198,181,23.9,2026-11-29,demo
+Vegetable Curry,Curries,27.5,198,186,22.0,2026-11-29,demo
+Dal Tadka,Lentils & Dal,29.9,198,187,27.7,2026-11-29,demo
+Chicken Biryani,Rice Dishes,65.4,198,188,55.3,2026-11-29,demo
+Steamed Rice,Rice & Grains,43.9,200,183,38.1,2026-11-30,demo
+Chapati,Breads,23.3,200,185,22.4,2026-11-30,demo
+Vegetable Curry,Curries,27.3,200,177,19.2,2026-11-30,demo
+Dal Tadka,Lentils & Dal,29.9,200,181,29.0,2026-11-30,demo

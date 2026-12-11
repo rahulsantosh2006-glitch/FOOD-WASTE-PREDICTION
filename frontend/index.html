@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Food Waste Prediction System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166534'/%3E%3Cpath d='M15 25a8 8 0 0 1-1-16c6-1 8-2 10-5 1 3 2 5 2 9 0 7-5 12-11 12z' fill='%235ee093'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home" data-title="Home">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <span class="badge badge-on-dark">Kitchen analytics · Flask + SQLite</span>
+          <h1>Plan meals smarter.<br>Waste less food.</h1>
+          <p>Record what your kitchen prepares and what people actually eat. The system learns typical
+             consumption per person and estimates leftovers before you cook, so you can prepare closer to real demand.</p>
+          <div class="hero-actions">
+            <a class="btn btn-white btn-lg" href="prediction.html" id="hero-predict"></a>
+            <a class="btn btn-light btn-lg" href="dashboard.html" id="hero-dashboard"></a>
+          </div>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Food records</div></div>
+          <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Food prepared</div></div>
+          <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Food wasted</div></div>
+          <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Average waste</div></div>
+        </div>
+      </section>
+
+      <div id="demo-note" class="mt"></div>
+
+      <!-- How it works -->
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="card step"><div class="step-num">1</div><h3>Record</h3><p>After each meal, enter the quantity prepared, quantity consumed and how many people were expected and served.</p></div>
+        <div class="card step"><div class="step-num">2</div><h3>Analyse</h3><p>The dashboard turns your records into totals, daily trends and waste by food category.</p></div>
+        <div class="card step"><div class="step-num">3</div><h3>Predict</h3><p>Before cooking, enter your plan. The Python backend estimates consumption, leftovers and a recommended quantity.</p></div>
+        <div class="card step"><div class="step-num">4</div><h3>Act</h3><p>Use the recommendations to test smaller or larger batches, then keep recording to see what changes.</p></div>
+      </div>
+
+      <!-- Modules -->
+      <h2 class="section-title">Modules</h2>
+      <div class="grid grid-3" id="modules"></div>
+    </main>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Home page: fill icons, module cards and live statistics from /api/dashboard
+  document.addEventListener("DOMContentLoaded", async () => {
+    const { icon, fmt, api, escapeHtml } = FW;
+    document.getElementById("hero-predict").innerHTML = `${icon("target")}Run a prediction`;
+    document.getElementById("hero-dashboard").innerHTML = `${icon("dashboard")}Open dashboard`;
+
+    const modules = [
+      ["dashboard.html", "dashboard", "Dashboard", "Totals, waste percentage, latest prediction and interactive charts."],
+      ["data-entry.html", "plusCircle", "Add Food Record", "A validated form to save what was prepared, consumed and served."],
+      ["prediction.html", "target", "Waste Prediction", "Estimate leftovers and get a recommended preparation quantity."],
+      ["records.html", "table", "Historical Records", "Search, filter, edit, delete, import and export records as CSV."],
+      ["recommendations.html", "bulb", "Recommendations", "Practical suggestions based on patterns in your history."],
+      ["records.html", "database", "SQLite storage + CSV", "Records are saved in a local SQLite file (food_waste.db) and can be imported or exported as CSV."],
+    ];
+    document.getElementById("modules").innerHTML = modules.map(([href, ic, title, text]) => `
+      <a class="card module-card" href="${href}">
+        <span class="module-icon">${icon(ic)}</span>
+        <span><h3>${title}</h3><p>${text}</p></span>
+      </a>`).join("");
+
+    try {
+      const { data } = await api("/api/dashboard");
+      const s = data.summary;
+      document.getElementById("hero-stats").innerHTML = `
+        <div class="hero-stat"><div class="v">${fmt.num(s.total_records)}</div><div class="l">Food records</div></div>
+        <div class="hero-stat"><div class="v">${fmt.num(s.total_prepared_kg, 0)} kg</div><div class="l">Food prepared</div></div>
+        <div class="hero-stat"><div class="v">${fmt.num(s.total_wasted_kg, 0)} kg</div><div class="l">Food wasted</div></div>
+        <div class="hero-stat"><div class="v">${fmt.pct(s.avg_waste_pct)}</div><div class="l">Average waste per record</div></div>`;
+      if (data.record_counts.demo > 0) {
+        document.getElementById("demo-note").innerHTML = `
+          <div class="alert alert-demo">${icon("flask")}
+            <div><strong>Demonstration data loaded.</strong> ${data.record_counts.demo} sample records (${escapeHtml(fmt.date(s.first_date))} – ${escapeHtml(fmt.date(s.last_date))})
+            are included so the dashboard is not empty on first use. They are marked “Demo” and can be removed on the Records page.</div>
+          </div>`;
+      }
+    } catch (error) {
+      document.getElementById("hero-stats").innerHTML = `<div class="hero-stat" style="grid-column: span 2">
+        <div class="l" style="color:#fff">${escapeHtml(error.message)}</div></div>`;
+    }
+  });
+</script>
+</body>
+</html>

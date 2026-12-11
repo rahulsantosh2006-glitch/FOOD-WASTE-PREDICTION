@@ -1,0 +1,4 @@
+# Used by hosting platforms (Render, Railway, ...), which look for requirements.txt in the root folder.
+Flask>=3.0,<4.0
+# Production web server. It runs on Linux/macOS servers only, so Windows skips it.
+gunicorn>=22.0; platform_system != "Windows"

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Food Waste Prediction System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166534'/%3E%3Cpath d='M15 25a8 8 0 0 1-1-16c6-1 8-2 10-5 1 3 2 5 2 9 0 7-5 12-11 12z' fill='%235ee093'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard" data-title="Dashboard">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="period-text">Overview of food prepared, consumed and wasted.</p>
+        </div>
+        <!-- Filters sit in one row above the charts -->
+        <form class="header-actions" id="filter-form">
+          <span class="toolbar-label">From</span>
+          <input class="input" type="date" name="start_date" id="start-date" style="height:38px;width:150px" aria-label="Start date">
+          <span class="toolbar-label">To</span>
+          <input class="input" type="date" name="end_date" id="end-date" style="height:38px;width:150px" aria-label="End date">
+          <button class="btn btn-secondary btn-sm" type="submit" style="height:38px">Apply</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="reset-filter" style="height:38px">All time</button>
+        </form>
+      </div>
+
+      <div id="demo-banner"></div>
+
+      <!-- KPI cards -->
+      <section class="kpi-grid" id="kpis" aria-label="Key figures"></section>
+
+      <!-- Charts -->
+      <section class="grid grid-main-side">
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Food prepared vs consumed</h2><p>Daily totals in kg. The gap between the lines is food that was left over.</p></div>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#257de0"></span>Prepared</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#166534"></span>Consumed</span>
+            </div>
+          </div>
+          <div class="card-body"><div class="chart-box tall"><canvas id="chart-prepared" aria-label="Line chart of food prepared and consumed per day" role="img"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Waste by food category</h2><p>Total kg wasted per category (share of all waste in the tooltip).</p></div>
+          </div>
+          <div class="card-body"><div class="chart-box tall"><canvas id="chart-category" aria-label="Bar chart of waste by category" role="img"></canvas></div></div>
+        </div>
+      </section>
+
+      <section class="grid grid-main-side mt">
+        <div class="card">
+          <div class="card-header">
+            <div><h2>Daily food waste trend</h2><p>Kilograms wasted per day. Hover a bar to see the waste percentage.</p></div>
+            <div class="legend">
+              <span class="legend-item"><span class="legend-swatch box" style="background:#e8590c"></span>Wasted (kg)</span>
+            </div>
+          </div>
+          <div class="card-body"><div class="chart-box"><canvas id="chart-waste" aria-label="Bar chart of daily food waste" role="img"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><h2>Most wasted foods</h2><p>Top 5 items by total kg wasted.</p></div></div>
+          <div class="card-body" style="padding-top:8px" id="top-foods"></div>
+        </div>
+      </section>
+
+      <!-- Table view of the category chart (accessible alternative) -->
+      <section class="card mt">
+        <div class="card-header"><div><h2>Category overview</h2><p>The numbers behind the category chart.</p></div>
+          <a class="btn btn-secondary btn-sm" href="recommendations.html" id="to-recs"></a></div>
+        <div class="card-body" style="padding:12px 0 0"><div class="table-wrap" id="category-table"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="js/vendor/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
