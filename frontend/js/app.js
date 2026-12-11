@@ -148,48 +148,39 @@
   const NAV = [
     { href: "index.html", page: "home", label: "Home", icon: "home" },
     { href: "dashboard.html", page: "dashboard", label: "Dashboard", icon: "dashboard" },
-    { href: "data-entry.html", page: "entry", label: "Add Food Record", icon: "plusCircle" },
-    { href: "prediction.html", page: "prediction", label: "Waste Prediction", icon: "target" },
-    { href: "records.html", page: "records", label: "Historical Records", icon: "table" },
-    { href: "recommendations.html", page: "recommendations", label: "Recommendations", icon: "bulb" },
+    { href: "data-entry.html", page: "entry", label: "Add Record", icon: "plusCircle" },
+    { href: "prediction.html", page: "prediction", label: "Predict", icon: "target" },
+    { href: "records.html", page: "records", label: "Records", icon: "table" },
+    { href: "recommendations.html", page: "recommendations", label: "Insights", icon: "bulb" },
   ];
 
   function renderLayout() {
     const page = document.body.dataset.page;
-    const title = document.body.dataset.title || "";
-    const sidebar = document.getElementById("sidebar");
-    if (sidebar) {
-      sidebar.innerHTML = `
-        <a class="brand" href="index.html">
-          <span class="brand-logo">${icon("leaf")}</span>
-          <span><span class="brand-name">Food Waste</span><br><span class="brand-sub">Prediction System</span></span>
-        </a>
-        <div class="nav-label">Menu</div>
-        <nav class="nav">
-          ${NAV.map((n) => `<a href="${n.href}" class="${n.page === page ? "active" : ""}" ${n.page === page ? 'aria-current="page"' : ""}>${icon(n.icon)}<span>${n.label}</span></a>`).join("")}
-        </nav>
-        <div class="sidebar-footer">
-          <strong>Statistical estimates</strong>
-          Predictions use averages of your past records. They are estimates, not guarantees.
-        </div>`;
-    }
     const topbar = document.getElementById("topbar");
+    const navLinks = NAV.map((n) =>
+      `<a href="${n.href}" class="${n.page === page ? "active" : ""}" ${n.page === page ? 'aria-current="page"' : ""}>${icon(n.icon)}<span>${n.label}</span></a>`
+    ).join("");
+
     if (topbar) {
       topbar.innerHTML = `
         <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">${icon("menu")}</button>
-        <div>
-          <div class="topbar-title">${escapeHtml(title)}</div>
-        </div>
+        <a class="brand" href="index.html">
+          <span>FoodWaste</span><span class="brand-mark" aria-hidden="true"></span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">${navLinks}</nav>
         <div class="topbar-right">
           <span class="status-pill" id="api-status" title="Connection to the Flask backend"><span class="status-dot"></span><span class="status-text">Connecting…</span></span>
+          ${page !== "prediction" ? `<a class="btn btn-secondary btn-sm" href="prediction.html"><span>Predict</span></a>` : ""}
           ${page !== "entry" ? `<a class="btn btn-primary btn-sm" href="data-entry.html">${icon("plus")}<span>New record</span></a>` : ""}
         </div>`;
       document.getElementById("menu-btn").addEventListener("click", () => document.body.classList.toggle("nav-open"));
     }
-    const overlay = document.createElement("div");
-    overlay.className = "sidebar-overlay";
-    overlay.addEventListener("click", () => document.body.classList.remove("nav-open"));
-    document.body.appendChild(overlay);
+
+    const drawer = document.createElement("nav");
+    drawer.className = "mobile-drawer";
+    drawer.setAttribute("aria-label", "Mobile navigation");
+    drawer.innerHTML = navLinks;
+    document.body.appendChild(drawer);
 
     if (!document.getElementById("toast-root")) {
       const root = document.createElement("div");
@@ -348,12 +339,12 @@
 
   // ------------------------------------------------------------ chart setup
   const COLORS = {
-    prepared: "#257de0",
-    consumed: "#166534",
-    waste: "#e8590c",
-    wasteSoft: "rgba(232, 89, 12, .14)",
-    grid: "#edf2ef",
-    text: "#55665e",
+    prepared: "#38bdf8",
+    consumed: "#00ea64",
+    waste: "#fb923c",
+    wasteSoft: "rgba(251, 146, 60, .18)",
+    grid: "rgba(255, 255, 255, 0.06)",
+    text: "#94a3b8",
   };
   function setupCharts() {
     if (!window.Chart) return;
@@ -364,7 +355,11 @@
     C.defaults.maintainAspectRatio = false;
     C.defaults.plugins.legend.display = false; // we draw our own HTML legends
     const tt = C.defaults.plugins.tooltip;
-    tt.backgroundColor = "#0b3b2c";
+    tt.backgroundColor = "#0d141c";
+    tt.borderColor = "rgba(0, 234, 100, 0.3)";
+    tt.borderWidth = 1;
+    tt.titleColor = "#f8fafc";
+    tt.bodyColor = "#cbd5e1";
     tt.titleFont = { weight: "600", size: 12.5 };
     tt.bodyFont = { size: 12.5 };
     tt.padding = 10;

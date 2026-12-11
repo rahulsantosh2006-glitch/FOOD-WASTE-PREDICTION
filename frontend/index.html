@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home · Food Waste Prediction System</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166534'/%3E%3Cpath d='M15 25a8 8 0 0 1-1-16c6-1 8-2 10-5 1 3 2 5 2 9 0 7-5 12-11 12z' fill='%235ee093'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060a0e'/%3E%3Crect x='9' y='8' width='14' height='16' rx='3' fill='%2300ea64'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home" data-title="Home">
@@ -14,18 +17,68 @@
     <header class="topbar" id="topbar"></header>
 
     <main class="content">
-      <!-- Hero -->
-      <section class="hero">
-        <div>
-          <span class="badge badge-on-dark">Kitchen analytics · Flask + SQLite</span>
-          <h1>Plan meals smarter.<br>Waste less food.</h1>
-          <p>Record what your kitchen prepares and what people actually eat. The system learns typical
-             consumption per person and estimates leftovers before you cook, so you can prepare closer to real demand.</p>
+      <!-- Hero Stage -->
+      <section class="hero-stage">
+        <svg class="hero-glow-svg" viewBox="0 0 1200 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="arcGlow" cx="50%" cy="75%" r="55%">
+              <stop offset="0%" stop-color="#00ea64" stop-opacity="0.28"/>
+              <stop offset="55%" stop-color="#059669" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#06090c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="strokeArc1" x1="180" y1="450" x2="1020" y2="220" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00ea64" stop-opacity="0"/>
+              <stop offset="45%" stop-color="#00ea64" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#00ea64" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="strokeArc2" x1="950" y1="460" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00ea64" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#34d399" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#00ea64" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="600" cy="420" rx="520" ry="220" fill="url(#arcGlow)"/>
+          <path d="M140 470 C 260 320, 420 260, 600 280 C 780 300, 940 210, 1060 110" stroke="url(#strokeArc1)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M1040 460 C 900 320, 740 280, 560 310 C 390 338, 250 260, 150 170" stroke="url(#strokeArc2)" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="310" cy="240" r="2.2" fill="#00ea64" opacity="0.65"/>
+          <circle cx="420" cy="210" r="1.5" fill="#34d399" opacity="0.5"/>
+          <circle cx="790" cy="230" r="2.2" fill="#00ea64" opacity="0.7"/>
+          <circle cx="885" cy="195" r="1.6" fill="#34d399" opacity="0.55"/>
+          <circle cx="640" cy="190" r="1.4" fill="#6ee7b7" opacity="0.45"/>
+          <circle cx="515" cy="275" r="1.8" fill="#00ea64" opacity="0.5"/>
+        </svg>
+
+        <div class="hero-inner">
+          <span class="badge badge-on-dark">Kitchen Analytics · Flask + SQLite</span>
+          <h1 class="hero-title">
+            The future of kitchens
+            <span class="hero-title-row">
+              <span>Is</span>
+              <span class="hero-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                </svg>
+              </span>
+              <span class="hero-script">human</span>
+              <span>+</span>
+              <span class="hero-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>
+                </svg>
+              </span>
+              <span class="hero-accent">Data</span>
+            </span>
+          </h1>
+          <p class="hero-sub">
+            We help you track what you prepare, predict leftovers before you cook, and close waste gaps with data-driven kitchen insights.
+          </p>
           <div class="hero-actions">
-            <a class="btn btn-white btn-lg" href="prediction.html" id="hero-predict"></a>
-            <a class="btn btn-light btn-lg" href="dashboard.html" id="hero-dashboard"></a>
+            <a class="btn hero-cta-dark btn-lg" href="prediction.html" id="hero-predict"></a>
+            <a class="btn btn-primary btn-lg" href="dashboard.html" id="hero-dashboard"></a>
           </div>
         </div>
+
         <div class="hero-stats" id="hero-stats">
           <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Food records</div></div>
           <div class="hero-stat"><div class="v skeleton" style="height:30px;width:70%"></div><div class="l">Food prepared</div></div>
@@ -57,8 +110,8 @@
   // Home page: fill icons, module cards and live statistics from /api/dashboard
   document.addEventListener("DOMContentLoaded", async () => {
     const { icon, fmt, api, escapeHtml } = FW;
-    document.getElementById("hero-predict").innerHTML = `${icon("target")}Run a prediction`;
-    document.getElementById("hero-dashboard").innerHTML = `${icon("dashboard")}Open dashboard`;
+    document.getElementById("hero-predict").innerHTML = `${icon("target")}Run Waste Prediction`;
+    document.getElementById("hero-dashboard").innerHTML = `${icon("dashboard")}Open Dashboard`;
 
     const modules = [
       ["dashboard.html", "dashboard", "Dashboard", "Totals, waste percentage, latest prediction and interactive charts."],
